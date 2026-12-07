@@ -5,13 +5,13 @@ const FOLDERS = {
 ├── hooks/        React hooks
 ├── methods/      reusable functions
 ├── interfaces/   shared interfaces
-├── types/        type aliases and Options
+├── types/        unions and Options, not shapes
 ├── constants/    grouped constant objects
 ├── contexts/     React contexts
 ├── enums/        TypeScript enums
 ├── classes/      plain classes
 ├── styles/       every stylesheet
-└── lib/          vendored code, ignore it`,
+└── lib/          vendored code only, never yours`,
   naming: `
 -src/Components/
 +src/components/
@@ -20,7 +20,8 @@ const FOLDERS = {
 `,
   styles: `
 -src/components/Button.module.css
-+src/styles/button.css
+-src/styles/dashboard.css
++src/styles/style.css
 `,
   subfolders: `src/components/
 ├── auth/

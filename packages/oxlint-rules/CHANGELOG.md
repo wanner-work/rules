@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 :::section{#versions}
 
+## [1.2.0] - 2026-12-07
+
+### Added
+
+- Class rules for `/classes/`: `class-name-pascal-case`, `class-filename-matches-name`, `class-one-per-file`, `class-require-default-export`
+- Type rules for `/types/`: `type-name-pascal-case`, `type-filename-matches-name`, `type-one-per-file`, `type-require-default-export`
+- `type-prefer-interface` (warning): type aliases that only combine or reshape object types should be interfaces
+- `interface-no-type-alias`: `/interfaces/` contains interfaces only
+- `constant-no-mutable-state`: no `let`, `var`, `Map`, `Set`, setters or mutations in constants files
+- `shadcn` option for `defineConfigWithRules` that adds `@shadcn/lint` with all six rules (optional peer dependency)
+
 ## [1.1.2] - 2026-12-07
 
 ### Changed

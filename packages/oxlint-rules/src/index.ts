@@ -1,11 +1,15 @@
 import defu from 'defu'
 import { defineConfig, type OxlintConfig } from 'oxlint'
+import SHADCN from './constants/SHADCN'
+import CLASS_RULES from './rules/classRules'
 import COMPONENT_RULES from './rules/componentRules'
 import CONSTANT_RULES from './rules/constantRules'
 import HOOK_RULES from './rules/hookRules'
 import INTERFACE_RULES from './rules/interfaceRules'
 import METHOD_RULES from './rules/methodRules'
+import TYPE_RULES from './rules/typeRules'
 import type Plugin from './types/Plugin'
+import type RulesOptions from './types/RulesOptions'
 
 const plugin: Plugin = {
   meta: {
@@ -30,6 +34,12 @@ const plugin: Plugin = {
     'interface-require-default-export':
       INTERFACE_RULES.interfaceRequireDefaultExportRule,
     'interface-no-i-prefix': INTERFACE_RULES.interfaceNoIPrefixRule,
+    'interface-no-type-alias': INTERFACE_RULES.interfaceNoTypeAliasRule,
+    'type-name-pascal-case': TYPE_RULES.typeNamePascalCaseRule,
+    'type-filename-matches-name': TYPE_RULES.typeFileNameMatchesNameRule,
+    'type-one-per-file': TYPE_RULES.typeOnePerFileRule,
+    'type-require-default-export': TYPE_RULES.typeRequireDefaultExportRule,
+    'type-prefer-interface': TYPE_RULES.typePreferInterfaceRule,
     'method-name-camel-case': METHOD_RULES.methodNameCamelCaseRule,
     'method-one-per-file': METHOD_RULES.methodOnePerFileRule,
     'method-require-default-export':
@@ -45,6 +55,11 @@ const plugin: Plugin = {
     'constant-single-object': CONSTANT_RULES.constantSingleObjectRule,
     'constant-require-default-export':
       CONSTANT_RULES.constantRequireDefaultExportRule,
+    'constant-no-mutable-state': CONSTANT_RULES.constantNoMutableStateRule,
+    'class-name-pascal-case': CLASS_RULES.classNamePascalCaseRule,
+    'class-filename-matches-name': CLASS_RULES.classFileNameMatchesNameRule,
+    'class-one-per-file': CLASS_RULES.classOnePerFileRule,
+    'class-require-default-export': CLASS_RULES.classRequireDefaultExportRule,
     'hook-naming-convention': HOOK_RULES.hookNamingConventionRule,
     'hook-filename-matches-name': HOOK_RULES.hookFileNameMatchesNameRule,
     'hook-one-per-file': HOOK_RULES.hookOnePerFileRule,
@@ -58,7 +73,8 @@ const plugin: Plugin = {
 export default plugin
 
 const WARN_RULES = new Set<string>([
-  'rules/component-outside-components-folder'
+  'rules/component-outside-components-folder',
+  'rules/type-prefer-interface'
 ])
 
 export const recommended = Object.fromEntries(
@@ -68,10 +84,21 @@ export const recommended = Object.fromEntries(
   ])
 ) as Record<string, 'error' | 'warn'>
 
-export function defineConfigWithRules(config?: OxlintConfig) {
-  return defineConfig(
+export function defineConfigWithRules(
+  config?: OxlintConfig,
+  options: RulesOptions = {}
+) {
+  const shadcnConfig = options.shadcn
+    ? defineConfig({
+        jsPlugins: [SHADCN.plugin],
+        rules: SHADCN.rules,
+        overrides: SHADCN.overrides
+      })
+    : {}
+  const merged = defineConfig(
     defu(
       config,
+      shadcnConfig,
       defineConfig({
         options: {
           typeAware: true,
@@ -99,4 +126,12 @@ export function defineConfigWithRules(config?: OxlintConfig) {
       })
     ) as OxlintConfig
   )
+
+  if (merged.jsPlugins) {
+    merged.jsPlugins = [...new Set(merged.jsPlugins)]
+  }
+
+  return merged
 }
+
+export type { RulesOptions }

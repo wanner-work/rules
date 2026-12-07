@@ -4,7 +4,8 @@ const FOLDERS = {
   TYPES: '/types/',
   METHODS: '/methods/',
   CONSTANTS: '/constants/',
-  HOOKS: '/hooks/'
+  HOOKS: '/hooks/',
+  CLASSES: '/classes/'
 }
 
 export default FOLDERS

@@ -85,6 +85,28 @@ const CONSTANT_RULES: RuleCategory = {
 +export default API
 `
       }
+    },
+    {
+      id: 'constant-no-mutable-state',
+      severity: 'error',
+      description:
+        'Flags `let`, `var`, `new Map()`, `new Set()`, setters and mutations in constant files.',
+      reason: 'Constants are static data. State lives in a class or a hook.',
+      example: {
+        filename: 'src/constants/CLOCK.ts',
+        language: 'ts',
+        code: `
+ const CLOCK = {
+-  now: 0,
+-  listeners: new Set<() => void>()
++  tickMs: 1000
+ }
+ 
+-CLOCK.now = Date.now()
+-
+ export default CLOCK
+`
+      }
     }
   ]
 }

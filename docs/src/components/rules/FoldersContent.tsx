@@ -28,7 +28,7 @@ export default function FoldersContent() {
       <ContentSection
         id="styles"
         title="Styles"
-        description="Every stylesheet lives in src/styles. No co-located CSS."
+        description="Every stylesheet lives in src/styles. With Tailwind, one global file for the theme. No feature CSS."
       >
         <CodeBlock code={FOLDERS.styles} language="text" diff />
       </ContentSection>

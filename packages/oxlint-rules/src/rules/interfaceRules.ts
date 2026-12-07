@@ -2,8 +2,10 @@ import MESSAGE_IDS from '../constants/MESSAGE_IDS'
 import getFileNameWithoutExtension from '../methods/getFileNameWithoutExtension'
 import getFilePath from '../methods/getFilePath'
 import isLintableInterfaceFile from '../methods/isLintableInterfaceFile'
+import isLintableInterfaceFolderFile from '../methods/isLintableInterfaceFolderFile'
 import isPascalCase from '../methods/isPascalCase'
 import type AstNode from '../types/AstNode'
+import type RuleListener from '../types/RuleListener'
 import type RuleModule from '../types/RuleModule'
 
 const interfaceNamePascalCaseRule: RuleModule = {
@@ -277,12 +279,48 @@ const interfaceNoIPrefixRule: RuleModule = {
   }
 }
 
+const interfaceNoTypeAliasRule: RuleModule = {
+  meta: {
+    type: 'problem',
+    docs: {
+      description: 'Disallow type aliases in interface files.'
+    },
+    schema: [],
+    messages: {
+      [MESSAGE_IDS.INTERFACE_NO_TYPE_ALIAS]:
+        'Type alias "{{name}}" does not belong in /interfaces/. Use an interface, or move non-object types to /types/.'
+    }
+  },
+  create(context): RuleListener {
+    if (!isLintableInterfaceFolderFile(context)) {
+      return {}
+    }
+
+    return {
+      TSTypeAliasDeclaration(node) {
+        if (node.id?.type !== 'Identifier') {
+          return
+        }
+
+        context.report({
+          node: node.id,
+          messageId: MESSAGE_IDS.INTERFACE_NO_TYPE_ALIAS,
+          data: {
+            name: node.id.name
+          }
+        })
+      }
+    }
+  }
+}
+
 const INTERFACE_RULES = {
   interfaceNamePascalCaseRule,
   interfaceFileNameMatchesNameRule,
   interfaceOnePerFileRule,
   interfaceRequireDefaultExportRule,
-  interfaceNoIPrefixRule
+  interfaceNoIPrefixRule,
+  interfaceNoTypeAliasRule
 }
 
 export default INTERFACE_RULES

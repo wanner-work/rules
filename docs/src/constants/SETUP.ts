@@ -23,6 +23,8 @@ Read and follow CODESTYLE.md before writing or changing code.`,
 
    export default defineConfigWithRules()
 
+   If the project uses Tailwind CSS v4, also install @shadcn/lint and use defineConfigWithRules({}, { shadcn: true }).
+
 4. Create oxfmt.config.ts:
 
    import { defineConfigWithRules } from '@wanner.work/oxfmt-rules'

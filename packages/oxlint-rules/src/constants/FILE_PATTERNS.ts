@@ -3,7 +3,9 @@ const FILE_PATTERNS = {
   INTERFACE: /\.(ts|tsx)$/,
   METHOD: /\.(ts|tsx)$/,
   CONSTANT: /\.(ts|tsx)$/,
-  HOOK: /\.(ts|tsx)$/
+  HOOK: /\.(ts|tsx)$/,
+  CLASS: /\.(ts|tsx)$/,
+  TYPE: /\.(ts|tsx)$/
 }
 
 export default FILE_PATTERNS

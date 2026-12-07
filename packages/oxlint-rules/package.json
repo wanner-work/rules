@@ -46,6 +46,12 @@
     "tsrs": "7.1.0-rc.1"
   },
   "peerDependencies": {
+    "@shadcn/lint": ">=0.2.5",
     "oxlint": "^1.70.0"
+  },
+  "peerDependenciesMeta": {
+    "@shadcn/lint": {
+      "optional": true
+    }
   }
 }

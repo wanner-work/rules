@@ -90,6 +90,26 @@ const INTERFACE_RULES: RuleCategory = {
  }
 `
       }
+    },
+    {
+      id: 'interface-no-type-alias',
+      severity: 'error',
+      description: 'Flags `type` aliases inside `src/interfaces`.',
+      reason: 'The interfaces folder holds interfaces. Unions go to types.',
+      example: {
+        filename: 'src/interfaces/UserProfile.ts',
+        language: 'ts',
+        code: `
+-type Role = 'admin' | 'member'
++import type UserRole from '@/types/UserRole'
+ 
+ export default interface UserProfile {
+   id: string
+-  role: Role
++  role: UserRole
+ }
+`
+      }
     }
   ]
 }

@@ -23,14 +23,21 @@ is still required.
 - [ ] Hooks: `src/hooks/useName.ts`, `export default function useName`.
 - [ ] Interfaces: `src/interfaces/PascalName.ts`,
       `export default interface PascalName`, no `I` prefix.
+- [ ] Prefer `interface` everywhere. `type` only for what an interface
+      cannot express (unions, mapped types), and only in `src/types/`.
 - [ ] Constants: `src/constants/UPPER_SNAKE.ts`, one plain object literal,
-      default-exported, no `as const`.
+      default-exported, no `as const`, static data only (no state).
+- [ ] Classes: `src/classes/PascalName.ts`, `export default class PascalName`.
 - [ ] `Options` interfaces stay local or are imported from `src/types/`.
-- [ ] Object shapes use `interface`, never `type`.
+- [ ] `src/lib/` holds only code you did not write. Your own code never goes
+      there.
+- [ ] Group files into domain subfolders, not flat with name prefixes.
 - [ ] Every promise is awaited, returned or explicitly handled.
 - [ ] No unused variables or imports.
 - [ ] Formatting: no semicolons, single quotes, no trailing commas, 80 columns.
 - [ ] Folder names lowercase; stylesheets only in `src/styles/`.
+- [ ] Tailwind projects style with utilities, variants and theme tokens. No
+      feature CSS files, no custom class names.
 - [ ] Run lint and format, fix every error. Never disable a rule to silence it.
 
 ## Folder structure
@@ -49,7 +56,7 @@ is still required.
 │   ├── enums/           # TypeScript enums
 │   ├── classes/         # plain TypeScript classes
 │   ├── styles/          # all stylesheets
-│   ├── lib/             # third-party / vendored code (ignore it)
+│   ├── lib/             # third-party / vendored code only, never your own
 │   ├── app/             # optional: Next.js App Router
 │   └── routes/          # optional: React Router / TanStack Router
 ├── AGENTS.md
@@ -60,7 +67,7 @@ is still required.
 
 - **Enforced:** rules are folder-scoped. They match a path segment
   (`/components/`, `/methods/`, `/hooks/`, `/interfaces/`, `/types/`,
-  `/constants/`) at any depth, including subfolders.
+  `/constants/`, `/classes/`) at any depth, including subfolders.
 - **Convention:** all `.ts` / `.tsx` code lives under `src/`. Only create the
   folders you need.
 - **Convention:** folder names are lowercase (letters, digits, hyphens).
@@ -68,11 +75,37 @@ is still required.
   `src/styles/`. No co-located styles.
 - **Convention:** in non-trivial projects, group files into subfolders by
   feature or domain (`src/components/auth/LoginForm.tsx`,
-  `src/methods/user/createUser.ts`). Nest as deep as useful. Do not dump
+  `src/methods/food/addDays.ts`). Nest as deep as useful. Do not dump
   everything flat. `src/components/ui/` stays flat (CLI-managed).
+- **Convention:** the subfolder carries the domain, so names stay short. Use
+  `src/methods/food/addDays.ts`, not `src/methods/addFoodDays.ts`. When
+  moving many files, create the domain folder instead of prefixing names.
 - **Convention:** the package does not ignore anything by itself. Exclude
   `src/lib/` (and `src/components/ui/` if you use shadcn/ui, whose generated
   files use named exports) via `ignorePatterns` in `oxlint.config.ts`.
+
+### `src/lib/`
+
+`src/lib/` is excluded from linting, which makes it an escape hatch. Keep it
+for code you did not write: vendored packages, copied snippets from a
+library, generated clients.
+
+- **Convention:** your own code never goes into `lib/`: no domain models, no
+  helpers, no wrappers, no API clients you wrote. Split it into
+  `interfaces/`, `types/`, `methods/`, `constants/` and `classes/`.
+- **Convention:** if a tool requires a fixed path in `lib/` (shadcn/ui
+  expects `cn` in `src/lib/utils.ts` via `components.json`), keep that one
+  file and list the exception in `AGENTS.md`.
+
+### Framework folders
+
+- **Convention:** folders whose structure a framework dictates
+  (`src/app/`, `src/routes/`, `server/api/`, `server/routes/`,
+  `server/middleware/`) follow the framework. Keep them thin.
+- **Convention:** everything else, including server-side helpers, follows
+  the same folders as the client: `server/methods/`, `server/interfaces/`,
+  `server/constants/` and so on. A `utils/` folder with many exports per
+  file is not an exception.
 
 ## Components
 
@@ -211,11 +244,16 @@ export default viewport
 
 Applies to `.ts` / `.tsx` files in `/interfaces/` **and** `/types/`.
 
+Interfaces are the default for every shape. Reach for `type` only when an
+interface cannot express it.
+
 - `interface-name-pascal-case`: interface names are PascalCase.
 - `interface-filename-matches-name`: the file name matches the interface name.
 - `interface-one-per-file`: one interface per file.
 - `interface-require-default-export`: the interface is the default export.
 - `interface-no-i-prefix`: no `I` prefix (`UserProfile`, not `IUserProfile`).
+- `interface-no-type-alias`: `/interfaces/` contains interfaces only. A
+  union used by an interface moves to `/types/`.
 
 ```ts
 // src/interfaces/UserProfile.ts (Do)
@@ -236,6 +274,50 @@ export interface IUserSettings {
 }
 ```
 
+## Types
+
+Applies to `.ts` / `.tsx` files in `/types/`.
+
+`src/types/` is the exception, not a second interfaces folder. It holds
+`Options` interfaces shared by methods and hooks, and the few types an
+interface cannot express: unions, literal types, mapped and conditional
+types, generics over a type parameter (`T & { id: string }`).
+
+- `type-name-pascal-case`: type names are PascalCase.
+- `type-filename-matches-name`: the file name matches the type name.
+- `type-one-per-file`: one type (or interface) per file.
+- `type-require-default-export`: `type` cannot be written as
+  `export default`, so export it with `export type { Name as default }`.
+- `type-prefer-interface` (**warning**, applies everywhere): a type alias
+  that only combines or reshapes object types (`A & { b: string }`,
+  `Pick<A, 'id'>`, `Partial<A>`) becomes an interface that `extends` it.
+- `typescript/consistent-type-definitions`: object literal shapes are
+  always interfaces.
+
+```ts
+// src/types/UserRole.ts (Do)
+type UserRole = 'admin' | 'member'
+
+export type { UserRole as default }
+```
+
+```ts
+// src/interfaces/UserPreview.ts (Do)
+import type UserProfile from './UserProfile'
+
+export default interface UserPreview extends Pick<UserProfile, 'id'> {
+  avatar: string
+}
+```
+
+```ts
+// src/types/UserPreview.ts (Don't)
+import type UserProfile from '../interfaces/UserProfile'
+
+export type UserPreview = Pick<UserProfile, 'id'> & { avatar: string }
+export type UserRole = 'admin' | 'member'
+```
+
 ## Constants
 
 Applies to `.ts` / `.tsx` files in `/constants/`.
@@ -245,8 +327,14 @@ Applies to `.ts` / `.tsx` files in `/constants/`.
 - `constant-naming-convention`: its name is `UPPER_SNAKE_CASE`.
 - `constant-filename-matches-name`: the file name matches its name.
 - `constant-require-default-export`: it is the default export.
+- `constant-no-mutable-state`: constants are static data. No top-level
+  `let` or `var`, no `new Map()` / `new Set()`, no setters, and the file
+  never mutates the constant. State that changes at runtime (a clock, a
+  cache, listeners) belongs in a class in `src/classes/` or in a hook.
 - Non-exported helper constants used to build the object are allowed. No
   named exports (`export const`) in constant files.
+- **Convention:** do not mutate a constant from other files either. Lint can
+  only see mutations inside the constant file itself.
 
 ```ts
 // src/constants/API.ts (Do)
@@ -262,11 +350,81 @@ export default API
 // src/constants/api.ts (Don't)
 const apiConfig = {
   path: '/api/v1/',
-  port: 4000
+  port: 4000,
+  cache: new Map<string, Response>()
 } as const
 
 export default apiConfig
 ```
+
+## Classes
+
+Applies to `.ts` / `.tsx` files in `/classes/`.
+
+Use a class when something holds state that changes over time and exposes
+methods to read or change it (a store, a client with a connection, a custom
+`Error`). Stateless logic stays in `src/methods/`.
+
+- `class-name-pascal-case`: class names are PascalCase.
+- `class-filename-matches-name`: the file name matches the class name.
+- `class-one-per-file`: one top-level class per file.
+- `class-require-default-export`: the named class is the default export.
+
+```ts
+// src/classes/ClockStore.ts (Do)
+export default class ClockStore {
+  private listeners = new Set<() => void>()
+
+  subscribe(listener: () => void) {
+    this.listeners.add(listener)
+
+    return () => this.listeners.delete(listener)
+  }
+}
+```
+
+```ts
+// src/classes/stores.ts (Don't)
+export class clockStore {}
+
+export class TimerStore {}
+```
+
+## Styling
+
+Applies to projects using Tailwind CSS. **Convention**, enforced by
+`@shadcn/lint` when enabled (see below).
+
+- Style with Tailwind utility classes and theme tokens. Use semantic tokens
+  (`bg-background`, `text-muted-foreground`), never raw palette colors
+  (`bg-zinc-100`) or hex values.
+- Change the look of a design-system component through its variants and
+  sizes, not through `className`. Add a variant in `src/components/ui/` when
+  a treatment recurs. `className` on a component is for layout (margin,
+  width, position).
+- Add recurring values as `@theme` tokens instead of arbitrary values like
+  `w-[25rem]`.
+- Pass dynamic values through CSS custom properties consumed by a class
+  (`w-(--progress)`), not through inline `style`.
+- No feature CSS files and no custom class names (`.nexus-field`,
+  `.card__title`). CSS files are reserved for the theme (`@theme`, CSS
+  variables), fonts, keyframes, `@utility` definitions, global base rules
+  and prose styles for rendered markdown.
+- Import global stylesheets once in the entry file, not in components.
+
+Enable the checks with the `shadcn` option (requires `@shadcn/lint` and
+oxlint 1.80+):
+
+```ts
+// oxlint.config.ts
+import { defineConfigWithRules } from '@wanner.work/oxlint-rules'
+
+export default defineConfigWithRules({}, { shadcn: true })
+```
+
+This turns on all six `shadcn/*` rules (`no-restyle` and
+`no-arbitrary-values` allow layout classes) and relaxes them for
+`components/ui/**`, where primitives style their own internals.
 
 ## Other enforced rules
 
@@ -275,7 +433,7 @@ Enabled by `defineConfigWithRules` in addition to the rules above:
 - `func-style` (`declaration`, arrows allowed): declare named functions with
   `function name() {}`, not `const name = function () {}`.
 - `typescript/consistent-type-definitions`: use `interface` for object
-  shapes. Keep `type` for unions, intersections, tuples and mapped types.
+  shapes. Keep `type` for unions, tuples and mapped types (see Types).
 - `typescript/no-floating-promises`: `await`, `return` or `.catch()` every
   promise; mark intentional fire-and-forget with `void`.
 - `no-unused-vars`: no unused variables, parameters or imports. Delete them,
@@ -303,19 +461,18 @@ it; run the formatter.
   6. one blank line, then stylesheets
 
 ```tsx
-// src/components/Application.tsx
-import { useState } from 'react'
-import useViewport from '../hooks/useViewport'
-import ProfileCard from './ProfileCard'
+// src/main.tsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import Application from './components/Application'
 
-import '../styles/application.css'
+import './styles/style.css'
 
-export default function Application() {
-  const { width } = useViewport()
-  const [name, setName] = useState('Ada')
-
-  return <ProfileCard name={`${name} (${width}px)`} onSelect={setName} />
-}
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <Application />
+  </StrictMode>
+)
 ```
 
 ## Before you finish
@@ -326,4 +483,9 @@ export default function Application() {
 3. Never add `oxlint-disable` comments, turn rules off in `oxlint.config.ts`,
    or override formatter options to make a check pass. Change the code
    instead.
-4. If a rule seems impossible to satisfy, stop and ask.
+4. The only accepted exceptions are narrow `overrides` in
+   `oxlint.config.ts` for code you do not own (generated, vendored or
+   CLI-managed files such as `src/components/ui/**`). Scope them to exact
+   paths and rules, and add a comment with the reason.
+5. If a rule seems impossible to satisfy in your own code, stop and ask
+   before adding any exception.
