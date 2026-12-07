@@ -2,10 +2,10 @@ import { defineConfig } from 'tsdown'
 
 export default defineConfig({
   dts: {
-    tsgo: true
+    generator: 'tsrs'
   },
   deps: {
-    skipNodeModulesBundle: true
+    neverBundle: true
   },
   exports: true
 })

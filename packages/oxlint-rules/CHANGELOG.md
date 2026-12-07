@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 :::section{#versions}
 
+## [1.1.2] - 2026-12-07
+
+### Changed
+
+- Update dev dependencies (oxlint 1.96, oxfmt 0.81, oxlint-tsgolint 7, tsdown 0.23, bumpp 12, @types/node 26)
+- Generate type declarations with `tsrs` instead of `@typescript/native-preview`
+
 ## [1.1.1] - 2026-06-26
 
 ### Fixed
