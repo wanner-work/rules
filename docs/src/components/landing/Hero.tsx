@@ -8,11 +8,11 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="mx-auto max-w-content px-6 pt-24 pb-20 sm:pt-36 sm:pb-28"
+      className="mx-auto max-w-page px-6 pt-24 pb-20 sm:pt-36 sm:pb-28"
     >
       <h1
         id="hero-title"
-        className="text-4xl font-semibold tracking-tighter text-balance sm:text-5xl"
+        className="text-4xl font-semibold tracking-tighter text-balance sm:text-5xl lg:text-7xl"
       >
         <span className="sm:whitespace-nowrap">
           Agents write a lot of code.
