@@ -26,3 +26,5 @@ minimumReleaseAgeExclude:
   - '@typescript/typescript-win32-arm64@7.0.1-rc'
   - '@typescript/typescript-win32-x64@7.0.1-rc'
   - typescript@7.0.1-rc
+  - '@fontsource-variable/geist-mono@5.3.1'
+  - '@fontsource-variable/geist@5.3.1'

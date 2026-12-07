@@ -1,3 +1,5 @@
-import { defineConfigWithRules } from '../packages/oxfmt-rules/dist/index.mjs'
+import { defineConfigWithRules } from '@wanner.work/oxfmt-rules'
 
-export default defineConfigWithRules()
+export default defineConfigWithRules({
+  ignorePatterns: ['dist', 'src/routeTree.gen.ts']
+})

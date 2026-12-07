@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+:root {
+  color-scheme: light dark;
+  --background: oklch(0.992 0 0);
+  --foreground: oklch(0.21 0 0);
+  --muted: oklch(0.52 0 0);
+  --surface: oklch(0.975 0 0);
+  --border: oklch(0.915 0 0);
+  --accent: oklch(0.55 0.2 258);
+  --removed: oklch(0.56 0.19 25);
+  --removed-surface: oklch(0.965 0.02 25);
+  --added: oklch(0.53 0.13 152);
+  --added-surface: oklch(0.965 0.03 152);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.165 0 0);
+    --foreground: oklch(0.94 0 0);
+    --muted: oklch(0.66 0 0);
+    --surface: oklch(0.195 0 0);
+    --border: oklch(0.28 0 0);
+    --accent: oklch(0.71 0.15 255);
+    --removed: oklch(0.72 0.15 25);
+    --removed-surface: oklch(0.24 0.04 25);
+    --added: oklch(0.76 0.14 152);
+    --added-surface: oklch(0.235 0.04 152);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-removed: var(--removed);
+  --color-removed-surface: var(--removed-surface);
+  --color-added: var(--added);
+  --color-added-surface: var(--added-surface);
+}
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-code: 0.8125rem;
+  --text-code--line-height: 1.7;
+  --container-content: 44rem;
+  --container-page: 76rem;
+  --animate-pop: pop 220ms cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  --animate-toast-in: toast-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    @apply bg-background font-sans text-foreground antialiased;
+    scroll-padding-top: 5rem;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklch, var(--accent) 22%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Code blocks: shared by the plain fallback and the shiki output */
+
+[data-code] pre {
+  margin: 0;
+  background: transparent;
+}
+
+[data-code] code {
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+}
+
+[data-code][data-wrap] code {
+  width: auto;
+}
+
+[data-code][data-wrap] [data-line] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[data-line] {
+  position: relative;
+  padding-inline: 1.25rem;
+}
+
+[data-code][data-diff-view] [data-line] {
+  padding-left: 2.25rem;
+}
+
+[data-line]:empty::after {
+  content: ' ';
+}
+
+[data-line][data-diff]::before {
+  position: absolute;
+  left: 1rem;
+  user-select: none;
+}
+
+[data-line][data-diff='removed'] {
+  background-color: var(--removed-surface);
+}
+
+[data-line][data-diff='removed']::before {
+  content: '-';
+  color: var(--removed);
+}
+
+[data-line][data-diff='added'] {
+  background-color: var(--added-surface);
+}
+
+[data-line][data-diff='added']::before {
+  content: '+';
+  color: var(--added);
+}
+
+[data-code] span[style] {
+  color: var(--shiki-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-code] span[style] {
+    color: var(--shiki-dark);
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "redirects": [
+    { "source": "/docs", "destination": "/", "permanent": true },
+    { "source": "/docs/:path*", "destination": "/", "permanent": true },
+    {
+      "source": "/agents.md",
+      "destination": "/CODESTYLE.md",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(CODESTYLE|codestyle).md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" }
+      ]
+    }
+  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

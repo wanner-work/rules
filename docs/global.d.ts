@@ -1,5 +1,6 @@
-import getMDXComponents from "@/methods/getMDXComponents";
+declare module '*.css'
 
-declare global {
-  type MDXProvidedComponents = ReturnType<typeof getMDXComponents>
+declare module '*.md?raw' {
+  const content: string
+  export default content
 }

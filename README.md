@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme-dark.png" />
+  <img alt="wanner.work/rules — Agents write a lot of code. Keep it in shape." src="./.github/assets/readme-light.png" />
+</picture>
+
 # wanner.work / rules
 
 A monorepo of opinionated configs and rule packs for building consistent
@@ -9,7 +14,7 @@ The two packages in the repo today are:
 - [`@wanner.work/oxlint-rules`](./packages/oxlint-rules) — an
   [oxlint](https://oxc.rs/docs/guide/usage/linter.html) config wrapper that
   bundles a set of rules for writing consistent code. It enforces a small
-  [folder convention](https://rules.wanner.work/docs/folder) and a set of
+  [folder convention](https://rules.wanner.work/rules/folders) and a set of
   declaration-style rules (component shape, method exports, hook naming, etc.)
   so that every file in your project follows the same pattern.
 - [`@wanner.work/oxfmt-rules`](./packages/oxfmt-rules) — an
@@ -25,7 +30,8 @@ The two packages in the repo today are:
 ├── packages/
 │   ├── oxlint-rules/   # @wanner.work/oxlint-rules — published to npm
 │   └── oxfmt-rules/    # @wanner.work/oxfmt-rules  — published to npm
-└── docs/               # Fumadocs-based documentation site (rules-docs)
+├── docs/               # website (rules-docs), served at rules.wanner.work
+└── CODESTYLE.md        # central codestyle reference for humans and agents
 ```
 
 ## Packages
@@ -33,14 +39,22 @@ The two packages in the repo today are:
 - [`@wanner.work/oxlint-rules`](./packages/oxlint-rules/README.md) — folder-scoped linting rules for components, interfaces, methods, constants, hooks, and more. See its [README](./packages/oxlint-rules/README.md) for the full rule list and usage.
 - [`@wanner.work/oxfmt-rules`](./packages/oxfmt-rules/README.md) — formatting defaults with built-in import and `package.json` sorting. See its [README](./packages/oxfmt-rules/README.md) for the option reference and usage.
 
-## Documentation
+## CODESTYLE.md
 
-The [`docs/`](./docs) workspace is a [Fumadocs](https://fumadocs.dev) site built with Next.js. It hosts the human-readable rule reference, the folder convention, and the per-package changelogs. The site is published at [rules.wanner.work](https://rules.wanner.work).
+[`CODESTYLE.md`](./CODESTYLE.md) at the repo root is the central codestyle
+reference for humans and coding agents. It is served at
+[rules.wanner.work/CODESTYLE.md](https://rules.wanner.work/CODESTYLE.md).
+Projects copy it to their root and link it from `AGENTS.md` (and `CLAUDE.md`
+if present) in a `## Codestyle` section.
+
+## Website
+
+The [`docs/`](./docs) workspace (`rules-docs`) is a Vite + React app
+published at [rules.wanner.work](https://rules.wanner.work).
 
 ```bash
-pnpm --filter rules-docs dev          # start the docs dev server
-pnpm --filter rules-docs build        # build the docs site
-pnpm --filter rules-docs types:check  # type-check MDX and sources
+pnpm --filter rules-docs dev     # start the dev server
+pnpm --filter rules-docs build   # build the website
 ```
 
 ## Development
