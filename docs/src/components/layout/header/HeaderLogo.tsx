@@ -6,13 +6,10 @@ export default function HeaderLogo() {
     <Link
       to="/"
       aria-label="wanner.work/rules, home"
-      className="-mx-1 flex shrink-0 items-center gap-2.5 rounded-md px-1 py-1 text-sm tracking-tight"
+      className="inline-flex items-center gap-2 rounded-md py-1 justify-self-start"
     >
       <LogoIcon />
-      <span>
-        <span className="text-muted">wanner.work/</span>
-        <span className="font-medium text-foreground">rules</span>
-      </span>
+      <span className="text-3xl font-bold tracking-tighter">Rules</span>
     </Link>
   )
 }

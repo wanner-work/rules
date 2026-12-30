@@ -4,12 +4,12 @@
 
 :root {
   color-scheme: light dark;
-  --background: oklch(0.992 0 0);
+  --background: #faf9f6;
   --foreground: oklch(0.21 0 0);
-  --muted: oklch(0.52 0 0);
-  --surface: oklch(0.975 0 0);
-  --border: oklch(0.915 0 0);
-  --accent: oklch(0.55 0.2 258);
+  --muted: #62615d;
+  --surface: #f3f2ee;
+  --border: #deddd7;
+  --accent: #b63808;
   --removed: oklch(0.56 0.19 25);
   --removed-surface: oklch(0.965 0.02 25);
   --added: oklch(0.53 0.13 152);
@@ -23,7 +23,7 @@
     --muted: oklch(0.66 0 0);
     --surface: oklch(0.195 0 0);
     --border: oklch(0.28 0 0);
-    --accent: oklch(0.71 0.15 255);
+    --accent: #ff8554;
     --removed: oklch(0.72 0.15 25);
     --removed-surface: oklch(0.24 0.04 25);
     --added: oklch(0.76 0.14 152);
@@ -45,6 +45,7 @@
 }
 
 @theme {
+  --color-brand: #fa561e;
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono:
     'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -76,6 +77,74 @@
       transform: translateY(0) scale(1);
     }
   }
+}
+
+.hero-title {
+  font-size: clamp(2.75rem, 6.3vw, 4.75rem);
+  line-height: 1.04;
+}
+
+.main-navigation {
+  @apply flex flex-col gap-1 text-sm font-medium whitespace-nowrap md:flex-row md:items-center md:rounded-full md:bg-surface md:p-1;
+}
+
+.main-navigation a {
+  @apply flex h-11 items-center rounded-lg px-3 text-muted transition-colors hover:text-foreground md:h-9 md:rounded-full md:px-2 lg:px-4;
+}
+
+.main-navigation a[aria-current='page'] {
+  @apply bg-surface text-foreground md:bg-background md:shadow-xs;
+}
+
+.rule-demo {
+  color-scheme: dark;
+  --foreground: #f5f5f4;
+  --surface: #292a2b;
+  --muted: #c2c2bf;
+  --added: #89dba7;
+  --added-surface: #1c382d;
+  --removed: #ff9991;
+  --removed-surface: #402729;
+  background: #1d1e20;
+  color: var(--foreground);
+  min-height: 21rem;
+}
+
+.rule-demo [data-code] span[style] {
+  color: color-mix(in srgb, var(--shiki-dark) 68%, white);
+}
+
+.landing-section {
+  @apply grid gap-3 md:grid-cols-3 md:gap-6;
+}
+
+.landing-section h2 {
+  @apply text-2xl font-semibold tracking-tight md:pt-2;
+}
+
+.tool-links a {
+  @apply grid items-center gap-x-4 gap-y-1 py-4 transition-colors hover:text-accent focus-visible:text-accent;
+  grid-template-columns: 1fr auto;
+  @variant sm {
+    grid-template-columns: 9rem 1fr auto;
+  }
+}
+
+.tool-links h3 {
+  @apply font-medium tracking-tight;
+}
+
+.tool-links p {
+  @apply text-sm leading-6 text-muted;
+}
+
+.tool-links svg {
+  @apply col-start-2 row-span-2 row-start-1 sm:col-start-3 sm:row-span-1;
+}
+
+.docs-navigation {
+  @apply sticky top-28 hidden w-48 shrink-0 self-start overflow-y-auto lg:block;
+  max-height: calc(100dvh - 8rem);
 }
 
 @layer base {

@@ -11,7 +11,7 @@ export default function RuleSection({ rule }: Props) {
     <section
       id={rule.id}
       aria-labelledby={`${rule.id}-title`}
-      className="scroll-mt-20 border-b border-border py-12"
+      className="mt-12"
     >
       <h2
         id={`${rule.id}-title`}
@@ -19,13 +19,12 @@ export default function RuleSection({ rule }: Props) {
       >
         <a
           href={`#${rule.id}`}
-          className="group transition-colors hover:text-accent"
+          title={rule.reason}
+          aria-description={rule.reason}
+          className="block transition-colors hover:text-accent"
         >
           {rule.id}
-          <span
-            aria-hidden="true"
-            className="ml-2 text-muted opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
-          >
+          <span aria-hidden="true" className="ml-2 text-muted">
             #
           </span>
         </a>
@@ -36,7 +35,7 @@ export default function RuleSection({ rule }: Props) {
           <span className="text-muted"> Reported as a warning.</span>
         )}
       </p>
-      <div className="mt-6">
+      <div className="mt-4">
         <CodeBlock
           code={rule.example.code}
           language={rule.example.language}
@@ -45,9 +44,6 @@ export default function RuleSection({ rule }: Props) {
           diff
         />
       </div>
-      <p className="mt-4 text-sm text-muted text-pretty">
-        <InlineText text={rule.reason} />
-      </p>
     </section>
   )
 }

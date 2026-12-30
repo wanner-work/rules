@@ -69,7 +69,6 @@ export default function RulesPageMenu({ slug }: Props) {
             : 'flex h-11 w-full cursor-pointer items-center gap-3 rounded-md border border-border bg-surface px-4 text-left text-sm transition-colors hover:border-muted'
         }
       >
-        <span className="text-muted">Page</span>
         <span className="font-medium">{currentTitle}</span>
         <span className="ml-auto flex text-muted">
           <ChevronUpDownIcon />
@@ -89,10 +88,7 @@ export default function RulesPageMenu({ slug }: Props) {
           <ul className="flex flex-col gap-2">
             {NAVIGATION.groups.map((group) => (
               <li key={group.title}>
-                <p className="px-3 pt-2 pb-1 text-xs text-muted">
-                  {group.title}
-                </p>
-                <ul>
+                <ul aria-label={group.title}>
                   {group.items.map((item) => (
                     <li key={item.title}>
                       <Link
@@ -103,7 +99,7 @@ export default function RulesPageMenu({ slug }: Props) {
                         onClick={() => setOpenSlug(null)}
                         className={
                           item.slug === slug
-                            ? 'flex h-9 items-center justify-between rounded-sm bg-surface px-3 text-sm font-medium'
+                            ? 'flex h-9 items-center justify-between rounded-sm bg-surface px-3 text-sm'
                             : 'flex h-9 items-center justify-between rounded-sm px-3 text-sm text-muted transition-colors hover:bg-surface hover:text-foreground'
                         }
                       >

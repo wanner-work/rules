@@ -17,7 +17,7 @@ export default function RulesLayout() {
   return (
     <div className="mx-auto flex w-full max-w-page flex-col gap-8 px-6 pt-8 pb-24 lg:flex-row lg:gap-16 lg:pt-16">
       <RulesNavigation slug={slug} />
-      <div className="w-full max-w-content min-w-0">
+      <div className="w-full min-w-0">
         <Outlet />
         {index !== -1 && (
           <Pager

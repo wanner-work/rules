@@ -1,50 +1,51 @@
 import { Link } from '@tanstack/react-router'
 
 interface Props {
-  active: 'rules' | 'setup' | 'codestyle' | null
+  pathname: string
+  onSelect?: () => void
 }
 
-export default function HeaderNavigation({ active }: Props) {
-  const getClassName = (isActive: boolean) =>
-    isActive
-      ? 'relative flex h-14 items-center text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-foreground'
-      : 'relative flex h-14 items-center text-muted transition-colors hover:text-foreground'
-
+export default function HeaderNavigation({ pathname, onSelect }: Props) {
+  const current =
+    pathname.startsWith('/rules/') && pathname !== '/rules/setup'
+      ? '/rules'
+      : pathname
   return (
-    <nav aria-label="Main" className="hidden md:block">
-      <ul className="flex items-center gap-6 text-sm">
-        <li>
-          <Link
-            to="/rules/{-$slug}"
-            params={{ slug: undefined }}
-            activeOptions={{ exact: true }}
-            aria-current={active === 'rules' ? 'page' : undefined}
-            className={getClassName(active === 'rules')}
-          >
-            Rules
-          </Link>
-        </li>
-        <li>
-          <Link
-            to="/rules/{-$slug}"
-            params={{ slug: 'setup' }}
-            activeOptions={{ exact: true }}
-            aria-current={active === 'setup' ? 'page' : undefined}
-            className={getClassName(active === 'setup')}
-          >
-            Setup
-          </Link>
-        </li>
-        <li>
-          <Link
-            to="/codestyle"
-            aria-current={active === 'codestyle' ? 'page' : undefined}
-            className={getClassName(active === 'codestyle')}
-          >
-            CODESTYLE.md
-          </Link>
-        </li>
-      </ul>
+    <nav aria-label="Main" className="main-navigation">
+      <Link
+        to="/"
+        onClick={onSelect}
+        activeOptions={{ exact: true, includeSearch: false }}
+      >
+        Overview
+      </Link>
+      <Link
+        to="/rules/{-$slug}"
+        params={{ slug: 'setup' }}
+        onClick={onSelect}
+        activeOptions={{ exact: true }}
+      >
+        Setup
+      </Link>
+      <Link
+        to="/rules/{-$slug}"
+        params={{ slug: undefined }}
+        onClick={onSelect}
+        activeOptions={{ exact: true }}
+        aria-current={current === '/rules' ? 'page' : undefined}
+      >
+        Rule reference
+      </Link>
+      <Link to="/codestyle" onClick={onSelect}>
+        Style guide
+      </Link>
+      <Link
+        to="/changelog"
+        onClick={onSelect}
+        activeOptions={{ includeSearch: false }}
+      >
+        Changelog
+      </Link>
     </nav>
   )
 }

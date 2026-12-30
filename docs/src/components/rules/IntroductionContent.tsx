@@ -5,23 +5,15 @@ import PageHeader from '@/components/rules/PageHeader'
 import InlineText from '@/components/text/InlineText'
 import BUILTIN_RULES from '@/constants/BUILTIN_RULES'
 import PACKAGES from '@/constants/PACKAGES'
-import RULE_CATEGORIES from '@/constants/rules/RULE_CATEGORIES'
 
 export default function IntroductionContent() {
   const [oxlintPackage] = PACKAGES.list
 
   return (
     <article>
-      <PageHeader
-        title="Rules"
-        description={`${RULE_CATEGORIES.total} rules for five folders. Each rule only fires inside its folder.`}
-        meta="@wanner.work/oxlint-rules"
-      />
-      <ContentSection
-        id="enable"
-        title="Enable"
-        description="One wrapper turns on every rule. Your config is merged on top."
-      >
+      <PageHeader title="Rules" />
+      <CategoryList />
+      <ContentSection id="enable" title="Enable the rules">
         {oxlintPackage && (
           <CodeBlock
             code={oxlintPackage.config}
@@ -31,19 +23,8 @@ export default function IntroductionContent() {
           />
         )}
       </ContentSection>
-      <ContentSection
-        id="categories"
-        title="Categories"
-        description="Every rule with a before and after."
-      >
-        <CategoryList />
-      </ContentSection>
-      <ContentSection
-        id="also-enabled"
-        title="Also enabled"
-        description="Built-in oxlint rules switched on by the wrapper."
-      >
-        <ul className="divide-y divide-border border-y border-border">
+      <ContentSection id="also-enabled" title="Built-in Oxlint rules">
+        <ul>
           {BUILTIN_RULES.list.map((rule) => (
             <li
               key={rule.id}

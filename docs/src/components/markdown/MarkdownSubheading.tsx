@@ -11,7 +11,7 @@ export default function MarkdownSubheading({ node, children }: Props) {
   return (
     <h3
       id={id}
-      className="mt-10 scroll-mt-20 font-mono text-base font-medium break-words"
+      className="mt-10 scroll-mt-20 text-base font-medium break-words"
     >
       <a href={`#${id}`} className="group transition-colors hover:text-accent">
         {children}

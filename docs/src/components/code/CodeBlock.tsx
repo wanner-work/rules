@@ -34,20 +34,18 @@ export default function CodeBlock({
   return (
     <figure
       className={
-        bare
-          ? 'relative'
-          : 'relative overflow-hidden rounded-lg border border-border bg-surface'
+        bare ? 'relative' : 'relative overflow-hidden rounded-lg bg-surface'
       }
     >
       {filename && (
-        <figcaption className="flex h-10 items-center gap-2 border-b border-border pr-2 pl-4 font-mono text-xs text-muted">
+        <figcaption className="flex min-h-10 flex-wrap items-center gap-2 py-2 pr-2 pl-5 font-mono text-xs break-all text-muted">
           {previousFilename && (
             <>
-              <del className="truncate text-removed">{previousFilename}</del>
+              <del className="text-removed">{previousFilename}</del>
               <span aria-hidden="true">→</span>
             </>
           )}
-          <span className="truncate text-foreground">
+          <span className="text-foreground">
             {previousFilename && <span className="sr-only">renamed to </span>}
             {filename}
           </span>

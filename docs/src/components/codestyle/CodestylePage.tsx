@@ -14,7 +14,7 @@ export default function CodestylePage() {
   return (
     <div className="mx-auto flex w-full max-w-page flex-col gap-8 px-6 pt-8 pb-24 lg:flex-row lg:gap-16 lg:pt-16">
       <CodestyleNavigation headings={CODESTYLE.headings} activeId={activeId} />
-      <article className="w-full max-w-content min-w-0">
+      <article className="w-full min-w-0">
         <CodestyleHeader />
         <CodestyleUsage />
         <MarkdownContent markdown={CODESTYLE.markdown} />

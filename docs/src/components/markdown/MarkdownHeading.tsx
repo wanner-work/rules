@@ -11,7 +11,7 @@ export default function MarkdownHeading({ node, children }: Props) {
   return (
     <h2
       id={id}
-      className="mt-16 scroll-mt-20 border-t border-border pt-12 text-lg font-semibold tracking-tight"
+      className="mt-12 text-xl font-semibold tracking-tight first:mt-0"
     >
       <a href={`#${id}`} className="transition-colors hover:text-accent">
         {children}

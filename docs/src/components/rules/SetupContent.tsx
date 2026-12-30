@@ -11,20 +11,13 @@ export default function SetupContent() {
     <article>
       <PageHeader
         title="Setup"
-        description="Install two packages, add one file. Or let your agent do it."
+        description="Paste the prompt into your agent or install the packages manually."
       />
-      <ContentSection
-        id="install"
-        title="Install"
-        description="Both packages and their peers as dev dependencies."
-      >
+      <PromptCard />
+      <ContentSection id="install" title="Install the packages">
         <CodeBlock code={SETUP.install} language="bash" copyable />
       </ContentSection>
-      <ContentSection
-        id="configure"
-        title="Configure"
-        description="Your own config is merged on top of the defaults."
-      >
+      <ContentSection id="configure" title="Configure Oxlint and Oxfmt">
         {PACKAGES.list.map((packageInfo) => (
           <CodeBlock
             key={packageInfo.name}
@@ -35,11 +28,7 @@ export default function SetupContent() {
           />
         ))}
       </ContentSection>
-      <ContentSection
-        id="scripts"
-        title="Scripts"
-        description="Lint and format from the command line and in CI."
-      >
+      <ContentSection id="scripts" title="Add the scripts">
         <CodeBlock
           code={SETUP.scripts}
           language="json"
@@ -60,18 +49,10 @@ export default function SetupContent() {
           copyable
         />
         <p className="text-sm text-muted">
-          Read it first:{' '}
           <Link to="/codestyle" className="text-accent hover:underline">
-            CODESTYLE.md
+            View CODESTYLE.md
           </Link>
         </p>
-      </ContentSection>
-      <ContentSection
-        id="prompt"
-        title="Setup prompt"
-        description="Or paste this into your coding agent and let it do all of the above."
-      >
-        <PromptCard />
       </ContentSection>
     </article>
   )

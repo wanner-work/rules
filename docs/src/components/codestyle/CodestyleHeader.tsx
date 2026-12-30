@@ -7,17 +7,14 @@ import TOAST from '@/constants/TOAST'
 
 export default function CodestyleHeader() {
   return (
-    <header className="border-b border-border pb-10">
+    <header>
       <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
         CODESTYLE.md
       </h1>
-      <p className="mt-3 text-lg text-muted text-pretty">
-        The one file your agent reads before it writes code.
-      </p>
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <CopyButton
           value={CODESTYLE.markdown}
-          label="Copy"
+          label="Copy file"
           variant="primary"
           toast={TOAST.codestyleCopied}
         />

@@ -66,8 +66,7 @@ export default function CodestyleSectionMenu({ headings, activeId }: Props) {
             : 'flex h-11 w-full cursor-pointer items-center gap-3 rounded-md border border-border bg-surface px-4 text-left text-sm transition-colors hover:border-muted'
         }
       >
-        <span className="text-muted">Section</span>
-        <span className="truncate font-medium">{currentTitle}</span>
+        <span className="font-medium">{currentTitle}</span>
         <span className="ml-auto flex text-muted">
           <ChevronUpDownIcon />
         </span>
@@ -94,7 +93,7 @@ export default function CodestyleSectionMenu({ headings, activeId }: Props) {
                   onClick={() => setOpen(false)}
                   className={
                     heading.id === activeId
-                      ? 'flex h-9 items-center justify-between rounded-sm bg-surface px-3 text-sm font-medium'
+                      ? 'flex h-9 items-center justify-between rounded-sm bg-surface px-3 text-sm'
                       : 'flex h-9 items-center justify-between rounded-sm px-3 text-sm text-muted transition-colors hover:bg-surface hover:text-foreground'
                   }
                 >

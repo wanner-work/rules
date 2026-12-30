@@ -6,43 +6,35 @@ import FOLDERS from '@/constants/FOLDERS'
 export default function FoldersContent() {
   return (
     <article>
-      <PageHeader
-        title="Folders"
-        description="One lowercase folder per kind of file in each source tree."
-        meta="convention"
-      />
-      <ContentSection
-        id="tree"
-        title="Tree"
-        description="Use src/ for a single source tree. Add only the folders you need."
-      >
+      <PageHeader title="Folders" />
+      <ContentSection id="tree" title="Single project">
         <CodeBlock code={FOLDERS.tree} language="text" />
       </ContentSection>
       <ContentSection
         id="split-layout"
         title="Client, server and shared"
-        description="In a split project, use client/ for the frontend and server/ for the backend. Add shared/ for code used by both. Oxlint applies the same rules to each folder by name, with no extra configuration."
+        description="Oxlint applies the same rules in client/, server/ and shared/."
       >
         <CodeBlock code={FOLDERS.splitTree} language="text" />
       </ContentSection>
       <ContentSection
         id="lowercase"
-        title="Lowercase"
-        description="Folder names use lowercase letters, digits and hyphens. Nothing else."
+        title="Folder names"
+        description="Use lowercase letters, digits and hyphens."
       >
         <CodeBlock code={FOLDERS.naming} language="text" diff />
       </ContentSection>
       <ContentSection
         id="styles"
         title="Styles"
-        description="Keep stylesheets in the frontend's styles/ folder, for example src/styles/ or client/styles/. With Tailwind, use one global file for the theme."
+        description="Keep stylesheets in the frontend’s styles/ folder."
       >
         <CodeBlock code={FOLDERS.styles} language="text" diff />
       </ContentSection>
       <ContentSection
         id="subfolders"
         title="Subfolders"
-        description="Group by feature once a folder grows. Nest as deep as useful."
+        description="Group files by feature."
       >
         <CodeBlock code={FOLDERS.subfolders} language="text" />
       </ContentSection>

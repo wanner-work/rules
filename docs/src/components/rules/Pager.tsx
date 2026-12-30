@@ -15,15 +15,11 @@ export default function Pager({ previous, next }: Props) {
         <Link
           to="/rules/{-$slug}"
           params={{ slug: previous.slug }}
-          className="group flex flex-col gap-1 rounded-lg border border-border p-4 transition-colors hover:bg-surface"
+          rel="prev"
+          className="flex items-center gap-2 rounded-md p-3 text-sm font-medium hover:bg-surface"
         >
-          <span className="flex items-center gap-1.5 text-xs text-muted">
-            <ArrowLeftIcon />
-            Previous
-          </span>
-          <span className="text-sm font-medium transition-colors group-hover:text-accent">
-            {previous.title}
-          </span>
+          <ArrowLeftIcon />
+          {previous.title}
         </Link>
       ) : (
         <span aria-hidden="true" />
@@ -32,15 +28,11 @@ export default function Pager({ previous, next }: Props) {
         <Link
           to="/rules/{-$slug}"
           params={{ slug: next.slug }}
-          className="group flex flex-col items-end gap-1 rounded-lg border border-border p-4 text-right transition-colors hover:bg-surface"
+          rel="next"
+          className="flex items-center justify-end gap-2 rounded-md p-3 text-sm font-medium hover:bg-surface"
         >
-          <span className="flex items-center gap-1.5 text-xs text-muted">
-            Next
-            <ArrowRightIcon />
-          </span>
-          <span className="text-sm font-medium transition-colors group-hover:text-accent">
-            {next.title}
-          </span>
+          {next.title}
+          <ArrowRightIcon />
         </Link>
       )}
     </nav>

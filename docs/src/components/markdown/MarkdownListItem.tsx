@@ -17,19 +17,16 @@ export default function MarkdownListItem({ node, className, children }: Props) {
       <li id={ruleId} className="scroll-mt-20">
         <a
           href={`#${ruleId}`}
-          className="group font-mono text-code font-medium break-words text-foreground transition-colors hover:text-accent"
+          className="block font-mono text-code font-medium break-words text-foreground hover:text-accent"
         >
           {ruleId}
-          <span
-            aria-hidden="true"
-            className="ml-2 text-muted opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
-          >
+          <span aria-hidden="true" className="ml-2 text-muted">
             #
           </span>
+          <span className="mt-1 block font-sans text-base leading-7 font-normal">
+            {getRuleDescription(children)}
+          </span>
         </a>
-        <p className="mt-1 leading-7 text-pretty">
-          {getRuleDescription(children)}
-        </p>
       </li>
     )
   }
