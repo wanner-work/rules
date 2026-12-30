@@ -1,13 +1,13 @@
 # @wanner.work/oxlint-rules
 
-A oxlint config wrapper with rules to write consistent code.
+An Oxlint config wrapper with rules to write consistent code.
 
 ## Usage
 
 Install the plugin in your project:
 
 ```bash
-pnpm add -D @wanner.work/oxlint-rules oxlint oxlint-tsgolint
+pnpm add -D @wanner.work/oxlint-rules oxlint tsrs
 ```
 
 Then use the config wrapper.
@@ -19,6 +19,14 @@ export default defineConfigWithRules({
   ...
 })
 ```
+
+Oxlint 1.92 or later uses `tsrs` for type-aware linting and type checking
+against your existing `tsconfig.json`. Run `pnpm exec tsrs --noEmit` to
+check the full TypeScript project, including files Oxlint skips.
+
+The same folder rules apply under `src/server/` or `server/`, for example
+in `src/server/methods/auth/` or `server/interfaces/`. No extra Oxlint
+configuration is needed for those folders.
 
 ### Tailwind / shadcn/ui
 

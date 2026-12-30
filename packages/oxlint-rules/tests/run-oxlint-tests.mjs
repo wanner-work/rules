@@ -5,7 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
-const packageDir = path.resolve(scriptDir, '..', '..')
+const packageDir = path.resolve(scriptDir, '..')
 const testsDir = scriptDir
 const configPath = path.join(testsDir, 'oxlint.test.config.ts')
 const oxlintBinaryBasePath = path.join(

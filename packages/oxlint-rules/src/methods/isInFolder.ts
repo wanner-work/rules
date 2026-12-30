@@ -1,5 +1,5 @@
 import FOLDERS from '../constants/FOLDERS'
-import { ensureLeadingSlash } from './toPosixPath'
+import ensureLeadingSlash from './ensureLeadingSlash'
 import toPosixPath from './toPosixPath'
 
 const KNOWN_FOLDERS = Object.values(FOLDERS).map((folder) =>

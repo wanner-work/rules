@@ -1,6 +1,6 @@
 const SETUP = {
   install:
-    'pnpm add -D @wanner.work/oxlint-rules oxlint oxlint-tsgolint @wanner.work/oxfmt-rules oxfmt',
+    'pnpm add -D @wanner.work/oxlint-rules oxlint tsrs @wanner.work/oxfmt-rules oxfmt',
   download: 'curl -o CODESTYLE.md https://rules.wanner.work/CODESTYLE.md',
   agents: `## Codestyle
 
@@ -16,7 +16,7 @@ Read and follow CODESTYLE.md before writing or changing code.`,
   prompt: `Set up wanner.work rules in this project.
 
 1. Detect the package manager from the lockfile (pnpm, npm, yarn or bun) and use it for every command.
-2. Install as dev dependencies: @wanner.work/oxlint-rules oxlint oxlint-tsgolint @wanner.work/oxfmt-rules oxfmt
+2. Install as dev dependencies: @wanner.work/oxlint-rules oxlint tsrs @wanner.work/oxfmt-rules oxfmt. Use Oxlint 1.92 or later for tsrs support.
 3. Create oxlint.config.ts:
 
    import { defineConfigWithRules } from '@wanner.work/oxlint-rules'

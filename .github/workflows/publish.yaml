@@ -43,11 +43,13 @@ jobs:
 
       - name: Verify versions match tag
         run: |
-          TAG="${GITHUB_REF_NAME#v}"
-          for pkg in packages/*/package.json; do
-            name=$(node -e "console.log(require('./$pkg').name)")
-            echo "$name @ $ver"
-          done
+          package="${GITHUB_REF_NAME%-v*}"
+          version="${GITHUB_REF_NAME##*-v}"
+          actual=$(node -p 'require("./packages/" + process.argv[1] + "/package.json").version' "${package#*/}")
+          if [[ "$actual" != "$version" ]]; then
+            echo "Tag $GITHUB_REF_NAME does not match $package version $actual" >&2
+            exit 1
+          fi
 
       - name: Publish
         run: pnpm publish -r --filter "${GITHUB_REF_NAME%-v*}" --no-git-checks --provenance --access public --report-summary

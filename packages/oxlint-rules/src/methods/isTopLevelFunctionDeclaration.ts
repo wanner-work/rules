@@ -1,5 +1,6 @@
 import type AstNode from '../types/AstNode'
+import isTopLevelStatement from './isTopLevelStatement'
 
 export default function isTopLevelFunctionDeclaration(node: AstNode): boolean {
-  return node.parent?.type === 'Program'
+  return isTopLevelStatement(node)
 }

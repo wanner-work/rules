@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 :::section{#versions}
 
+## [1.3.0] - 2026-12-30
+
+### Changed
+
+- Allow Oxlint 1.70 and newer without an upper peer dependency bound.
+- Use stable `tsrs` for type-aware linting and declaration builds. The documented `tsrs` setup requires Oxlint 1.92 or newer.
+- Document that folder rules also apply in `src/server/` and `server/`.
+
+### Fixed
+
+- Apply top-level function rules to inline exports, including in `src/server/methods/`. Framework folders such as `src/server/rpc/` still use general linting and type checking.
+
 ## [1.2.0] - 2026-12-07
 
 ### Added

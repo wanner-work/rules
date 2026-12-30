@@ -1,6 +1,6 @@
 import FILE_PATTERNS from '../constants/FILE_PATTERNS'
+import ensureLeadingSlash from './ensureLeadingSlash'
 import isInFolder from './isInFolder'
-import { ensureLeadingSlash } from './toPosixPath'
 import toPosixPath from './toPosixPath'
 
 export default function isComponentFile(filePath: string): boolean {

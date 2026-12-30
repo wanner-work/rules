@@ -14,7 +14,7 @@ export default function FoldersContent() {
       <ContentSection
         id="tree"
         title="Tree"
-        description="Add only the folders you need. Rules fire where the folders exist."
+        description="Add only the folders you need. The same rules apply under src/server/ or server/, for example in src/server/methods/auth/."
       >
         <CodeBlock code={FOLDERS.tree} language="text" />
       </ContentSection>

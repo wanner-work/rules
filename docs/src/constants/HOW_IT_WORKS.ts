@@ -6,7 +6,7 @@ const HOW_IT_WORKS: { steps: Step[] } = {
     {
       name: 'oxlint-rules',
       description: 'Enforces structure: where code lives and how it is shaped.',
-      code: 'pnpm add -D @wanner.work/oxlint-rules oxlint oxlint-tsgolint',
+      code: 'pnpm add -D @wanner.work/oxlint-rules oxlint tsrs',
       language: 'bash'
     },
     {

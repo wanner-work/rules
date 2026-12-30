@@ -57,28 +57,6 @@ const hookNamingConventionRule: RuleModule = {
 
         hookNodes.push(node.id)
       },
-      ExportDefaultDeclaration(node) {
-        if (
-          !lintableHookFile ||
-          node.declaration.type !== 'FunctionDeclaration' ||
-          node.declaration.id?.type !== 'Identifier'
-        ) {
-          return
-        }
-
-        hookNodes.push(node.declaration.id)
-      },
-      ExportNamedDeclaration(node) {
-        if (
-          !lintableHookFile ||
-          node.declaration?.type !== 'FunctionDeclaration' ||
-          node.declaration.id?.type !== 'Identifier'
-        ) {
-          return
-        }
-
-        hookNodes.push(node.declaration.id)
-      },
       'Program:exit'() {
         if (!lintableHookFile) {
           return
@@ -141,28 +119,6 @@ const hookFileNameMatchesNameRule: RuleModule = {
         }
 
         hookNodes.push(node.id)
-      },
-      ExportDefaultDeclaration(node) {
-        if (
-          !lintableHookFile ||
-          node.declaration.type !== 'FunctionDeclaration' ||
-          node.declaration.id?.type !== 'Identifier'
-        ) {
-          return
-        }
-
-        hookNodes.push(node.declaration.id)
-      },
-      ExportNamedDeclaration(node) {
-        if (
-          !lintableHookFile ||
-          node.declaration?.type !== 'FunctionDeclaration' ||
-          node.declaration.id?.type !== 'Identifier'
-        ) {
-          return
-        }
-
-        hookNodes.push(node.declaration.id)
       },
       'Program:exit'() {
         if (!lintableHookFile || hookNodes.length !== 1) {
@@ -234,28 +190,6 @@ const hookOnePerFileRule: RuleModule = {
         }
 
         hookNodes.push(node.id)
-      },
-      ExportDefaultDeclaration(node) {
-        if (
-          !lintableHookFile ||
-          node.declaration.type !== 'FunctionDeclaration' ||
-          node.declaration.id?.type !== 'Identifier'
-        ) {
-          return
-        }
-
-        hookNodes.push(node.declaration.id)
-      },
-      ExportNamedDeclaration(node) {
-        if (
-          !lintableHookFile ||
-          node.declaration?.type !== 'FunctionDeclaration' ||
-          node.declaration.id?.type !== 'Identifier'
-        ) {
-          return
-        }
-
-        hookNodes.push(node.declaration.id)
       },
       'Program:exit'() {
         if (!lintableHookFile || hookNodes.length <= 1) {
@@ -329,8 +263,6 @@ const hookRequireDefaultExportRule: RuleModule = {
           node.declaration.type === 'FunctionDeclaration' &&
           node.declaration.id?.type === 'Identifier'
         ) {
-          hookNames.add(node.declaration.id.name)
-          hookNodes.set(node.declaration.id.name, node.declaration.id)
           defaultExportedNames.add(node.declaration.id.name)
 
           return
@@ -352,14 +284,6 @@ const hookRequireDefaultExportRule: RuleModule = {
       ExportNamedDeclaration(node) {
         if (!lintableHookFile) {
           return
-        }
-
-        if (
-          node.declaration?.type === 'FunctionDeclaration' &&
-          node.declaration.id?.type === 'Identifier'
-        ) {
-          hookNames.add(node.declaration.id.name)
-          hookNodes.set(node.declaration.id.name, node.declaration.id)
         }
 
         node.specifiers?.forEach((specifier: AstNode) => {
@@ -444,20 +368,6 @@ const hookDefaultExportFunctionDeclarationRule: RuleModule = {
         if (functionNode) {
           topLevelFunctionVariables.set(node.id.name, functionNode)
         }
-      },
-      ExportNamedDeclaration(node) {
-        if (
-          !lintableHookFile ||
-          node.declaration?.type !== 'FunctionDeclaration' ||
-          node.declaration.id?.type !== 'Identifier'
-        ) {
-          return
-        }
-
-        topLevelFunctionDeclarations.set(
-          node.declaration.id.name,
-          node.declaration
-        )
       },
       ExportDefaultDeclaration(node) {
         if (!lintableHookFile) {
@@ -613,10 +523,6 @@ const hookOptionsInterfaceRule: RuleModule = {
             exportedOptionsNodes.push(specifier.local)
           }
         })
-
-        if (node.declaration?.type === 'FunctionDeclaration') {
-          registerHookNode(node.declaration)
-        }
       },
       FunctionDeclaration(node) {
         if (!lintableHookFile || !isTopLevelFunctionDeclaration(node)) {
@@ -624,16 +530,6 @@ const hookOptionsInterfaceRule: RuleModule = {
         }
 
         registerHookNode(node)
-      },
-      ExportDefaultDeclaration(node) {
-        if (
-          !lintableHookFile ||
-          node.declaration.type !== 'FunctionDeclaration'
-        ) {
-          return
-        }
-
-        registerHookNode(node.declaration)
       },
       VariableDeclarator(node) {
         if (!lintableHookFile || !isTopLevelFunctionVariable(node)) {

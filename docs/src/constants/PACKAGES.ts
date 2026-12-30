@@ -7,7 +7,7 @@ const PACKAGES: { list: PackageInfo[] } = {
       name: '@wanner.work/oxlint-rules',
       description:
         'oxlint rules that enforce where code lives and how it is shaped.',
-      install: 'pnpm add -D @wanner.work/oxlint-rules oxlint oxlint-tsgolint',
+      install: 'pnpm add -D @wanner.work/oxlint-rules oxlint tsrs',
       configFilename: 'oxlint.config.ts',
       config: `import { defineConfigWithRules } from '@wanner.work/oxlint-rules'
 

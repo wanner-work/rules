@@ -103,9 +103,10 @@ library, generated clients.
   (`src/app/`, `src/routes/`, `server/api/`, `server/routes/`,
   `server/middleware/`) follow the framework. Keep them thin.
 - **Convention:** everything else, including server-side helpers, follows
-  the same folders as the client: `server/methods/`, `server/interfaces/`,
-  `server/constants/` and so on. A `utils/` folder with many exports per
-  file is not an exception.
+  the same folders as the client: `src/server/methods/`,
+  `src/server/interfaces/`, `src/server/constants/` and so on. The same
+  folder rules apply under `src/server/` or a top-level `server/`. A `utils/`
+  folder with many exports per file is not an exception.
 
 ## Components
 
@@ -440,7 +441,9 @@ Enabled by `defineConfigWithRules` in addition to the rules above:
   do not prefix them to hide them.
 
 Plugins `import`, `eslint`, `typescript`, `react`, `unicorn` and `oxc` are on,
-with type-aware linting and type checking enabled, so type errors fail lint.
+with type-aware linting and type checking enabled. Install `tsrs` with
+Oxlint 1.92 or later to check types during lint using your `tsconfig.json`.
+For a check of the full TypeScript project, run `pnpm exec tsrs --noEmit`.
 
 ## Formatting
 
