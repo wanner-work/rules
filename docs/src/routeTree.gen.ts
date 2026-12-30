@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as CodestyleRouteImport } from './routes/codestyle'
 import { Route as RulesRouteRouteImport } from './routes/rules/route'
 import { Route as RulesChar123SlugChar125RouteImport } from './routes/rules/{-$slug}'
@@ -17,6 +18,11 @@ import { Route as RulesChar123SlugChar125RouteImport } from './routes/rules/{-$s
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChangelogRoute = ChangelogRouteImport.update({
+  id: '/changelog',
+  path: '/changelog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CodestyleRoute = CodestyleRouteImport.update({
@@ -38,12 +44,14 @@ const RulesChar123SlugChar125Route = RulesChar123SlugChar125RouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/rules': typeof RulesRouteRouteWithChildren
+  '/changelog': typeof ChangelogRoute
   '/codestyle': typeof CodestyleRoute
   '/rules/{-$slug}': typeof RulesChar123SlugChar125Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/rules': typeof RulesRouteRouteWithChildren
+  '/changelog': typeof ChangelogRoute
   '/codestyle': typeof CodestyleRoute
   '/rules/{-$slug}': typeof RulesChar123SlugChar125Route
 }
@@ -51,20 +59,28 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/rules': typeof RulesRouteRouteWithChildren
+  '/changelog': typeof ChangelogRoute
   '/codestyle': typeof CodestyleRoute
   '/rules/{-$slug}': typeof RulesChar123SlugChar125Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/rules' | '/codestyle' | '/rules/{-$slug}'
+  fullPaths: '/' | '/rules' | '/changelog' | '/codestyle' | '/rules/{-$slug}'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/rules' | '/codestyle' | '/rules/{-$slug}'
-  id: '__root__' | '/' | '/rules' | '/codestyle' | '/rules/{-$slug}'
+  to: '/' | '/rules' | '/changelog' | '/codestyle' | '/rules/{-$slug}'
+  id:
+    | '__root__'
+    | '/'
+    | '/rules'
+    | '/changelog'
+    | '/codestyle'
+    | '/rules/{-$slug}'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   RulesRouteRoute: typeof RulesRouteRouteWithChildren
+  ChangelogRoute: typeof ChangelogRoute
   CodestyleRoute: typeof CodestyleRoute
 }
 
@@ -75,6 +91,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/changelog': {
+      id: '/changelog'
+      path: '/changelog'
+      fullPath: '/changelog'
+      preLoaderRoute: typeof ChangelogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/codestyle': {
@@ -116,6 +139,7 @@ const RulesRouteRouteWithChildren = RulesRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   RulesRouteRoute: RulesRouteRouteWithChildren,
+  ChangelogRoute: ChangelogRoute,
   CodestyleRoute: CodestyleRoute,
 }
 export const routeTree = rootRouteImport

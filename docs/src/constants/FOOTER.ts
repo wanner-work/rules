@@ -26,6 +26,7 @@ const FOOTER: {
       links: [
         { title: 'Setup', slug: 'setup' },
         { title: 'CODESTYLE.md', to: '/codestyle' },
+        { title: 'Changelog', to: '/changelog' },
         { title: 'GitHub', href: SITE.github }
       ]
     },
