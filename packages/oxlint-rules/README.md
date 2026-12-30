@@ -24,9 +24,11 @@ Oxlint 1.92 or later uses `tsrs` for type-aware linting and type checking
 against your existing `tsconfig.json`. Run `pnpm exec tsrs --noEmit` to
 check the full TypeScript project, including files Oxlint skips.
 
-The same folder rules apply under `src/server/` or `server/`, for example
-in `src/server/methods/auth/` or `server/interfaces/`. No extra Oxlint
-configuration is needed for those folders.
+Folder rules match the folder name at any depth. In a split project, the
+same rules apply to `client/components/`, `server/methods/` and
+`shared/interfaces/`, for example. Use `shared/` only when you have code used
+by both the client and the server. A single `src/` tree, including
+`src/server/`, works the same way. No extra Oxlint configuration is needed.
 
 ### Tailwind / shadcn/ui
 

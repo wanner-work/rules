@@ -8,15 +8,22 @@ export default function FoldersContent() {
     <article>
       <PageHeader
         title="Folders"
-        description="One src folder. One lowercase folder per kind of file."
+        description="One lowercase folder per kind of file in each source tree."
         meta="convention"
       />
       <ContentSection
         id="tree"
         title="Tree"
-        description="Add only the folders you need. The same rules apply under src/server/ or server/, for example in src/server/methods/auth/."
+        description="Use src/ for a single source tree. Add only the folders you need."
       >
         <CodeBlock code={FOLDERS.tree} language="text" />
+      </ContentSection>
+      <ContentSection
+        id="split-layout"
+        title="Client, server and shared"
+        description="In a split project, use client/ for the frontend and server/ for the backend. Add shared/ for code used by both. Oxlint applies the same rules to each folder by name, with no extra configuration."
+      >
+        <CodeBlock code={FOLDERS.splitTree} language="text" />
       </ContentSection>
       <ContentSection
         id="lowercase"
@@ -28,7 +35,7 @@ export default function FoldersContent() {
       <ContentSection
         id="styles"
         title="Styles"
-        description="Every stylesheet lives in src/styles. With Tailwind, one global file for the theme. No feature CSS."
+        description="Keep stylesheets in the frontend's styles/ folder, for example src/styles/ or client/styles/. With Tailwind, use one global file for the theme."
       >
         <CodeBlock code={FOLDERS.styles} language="text" diff />
       </ContentSection>

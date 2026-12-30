@@ -12,7 +12,8 @@ is still required.
 
 ## Quick reference
 
-- [ ] TypeScript + React code lives in `src/`, one folder per kind of file.
+- [ ] Use one folder per kind of file in `src/` or in each of `client/`,
+      `server/` and optional `shared/`. The paths below use `src/` as an example.
 - [ ] One thing per file, default-exported, file name = exported name.
 - [ ] Components: `src/components/PascalName.tsx`,
       `export default function PascalName`, local non-exported
@@ -28,19 +29,21 @@ is still required.
 - [ ] Constants: `src/constants/UPPER_SNAKE.ts`, one plain object literal,
       default-exported, no `as const`, static data only (no state).
 - [ ] Classes: `src/classes/PascalName.ts`, `export default class PascalName`.
-- [ ] `Options` interfaces stay local or are imported from `src/types/`.
-- [ ] `src/lib/` holds only code you did not write. Your own code never goes
+- [ ] `Options` interfaces stay local or are imported from a `types/` folder.
+- [ ] `lib/` holds only code you did not write. Your own code never goes
       there.
 - [ ] Group files into domain subfolders, not flat with name prefixes.
 - [ ] Every promise is awaited, returned or explicitly handled.
 - [ ] No unused variables or imports.
 - [ ] Formatting: no semicolons, single quotes, no trailing commas, 80 columns.
-- [ ] Folder names lowercase; stylesheets only in `src/styles/`.
+- [ ] Folder names lowercase; stylesheets only in the frontend's `styles/` folder.
 - [ ] Tailwind projects style with utilities, variants and theme tokens. No
       feature CSS files, no custom class names.
 - [ ] Run lint and format, fix every error. Never disable a rule to silence it.
 
 ## Folder structure
+
+### Single source tree
 
 ```text
 /
@@ -65,30 +68,56 @@ is still required.
 └── oxlint.config.ts
 ```
 
+### Split source trees
+
+```text
+/
+├── client/
+│   ├── components/
+│   │   └── account/UserBadge.tsx
+│   ├── hooks/
+│   │   └── useCurrentUser.ts
+│   └── styles/
+│       └── style.css
+├── server/
+│   ├── methods/
+│   │   └── auth/lookupUser.ts
+│   └── constants/
+│       └── API.ts
+└── shared/              # optional: code used by both
+    ├── interfaces/
+    │   └── UserProfile.ts
+    └── types/
+        └── UserRole.ts
+```
+
 - **Enforced:** rules are folder-scoped. They match a path segment
   (`/components/`, `/methods/`, `/hooks/`, `/interfaces/`, `/types/`,
-  `/constants/`, `/classes/`) at any depth, including subfolders.
-- **Convention:** all `.ts` / `.tsx` code lives under `src/`. Only create the
+  `/constants/`, `/classes/`) at any depth. The same checks apply whether
+  the folder is under `src/`, `client/`, `server/` or `shared/`.
+- **Convention:** use `src/` for a single source tree, or split the frontend
+  and backend into `client/` and `server/` at the project root. Add `shared/`
+  only for code used by both. Within each source tree, create only the
   folders you need.
 - **Convention:** folder names are lowercase (letters, digits, hyphens).
 - **Convention:** stylesheets (`.css`, `.scss`, ...) live only in
-  `src/styles/`. No co-located styles.
+  the frontend's `styles/` folder (`src/styles/` or `client/styles/`).
 - **Convention:** in non-trivial projects, group files into subfolders by
   feature or domain (`src/components/auth/LoginForm.tsx`,
   `src/methods/food/addDays.ts`). Nest as deep as useful. Do not dump
-  everything flat. `src/components/ui/` stays flat (CLI-managed).
+  everything flat. `components/ui/` stays flat (CLI-managed).
 - **Convention:** the subfolder carries the domain, so names stay short. Use
   `src/methods/food/addDays.ts`, not `src/methods/addFoodDays.ts`. When
   moving many files, create the domain folder instead of prefixing names.
 - **Convention:** the package does not ignore anything by itself. Exclude
-  `src/lib/` (and `src/components/ui/` if you use shadcn/ui, whose generated
-  files use named exports) via `ignorePatterns` in `oxlint.config.ts`.
+  `lib/` under the source roots you use via `ignorePatterns` in
+  `oxlint.config.ts`. If you use shadcn/ui, also exclude the generated
+  `components/ui/` folder, whose files use named exports.
 
-### `src/lib/`
+### `lib/`
 
-`src/lib/` is excluded from linting, which makes it an escape hatch. Keep it
-for code you did not write: vendored packages, copied snippets from a
-library, generated clients.
+Use `lib/` for code you did not write: vendored packages, copied snippets
+from a library, generated clients.
 
 - **Convention:** your own code never goes into `lib/`: no domain models, no
   helpers, no wrappers, no API clients you wrote. Split it into
@@ -102,18 +131,18 @@ library, generated clients.
 - **Convention:** folders whose structure a framework dictates
   (`src/app/`, `src/routes/`, `server/api/`, `server/routes/`,
   `server/middleware/`) follow the framework. Keep them thin.
-- **Convention:** everything else, including server-side helpers, follows
-  the same folders as the client: `src/server/methods/`,
-  `src/server/interfaces/`, `src/server/constants/` and so on. The same
-  folder rules apply under `src/server/` or a top-level `server/`. A `utils/`
-  folder with many exports per file is not an exception.
+- **Convention:** group the rest of the code by kind in each source tree:
+  for example, `client/components/auth/`, `server/methods/auth/` and
+  `shared/interfaces/`. A server nested under `src/server/` follows the
+  same scheme. A `utils/` folder with many exports per file is not an
+  exception.
 
 ## Components
 
 Applies to `.tsx` / `.jsx` files in `/components/`.
 
 - `component-file-extension`: every file in `/components/` must be `.tsx`
-  (or `.jsx`). Put helpers in `src/methods/`, types in `src/interfaces/`.
+  (or `.jsx`). Put helpers in `methods/` and interfaces in `interfaces/`.
 - `component-naming-convention`: the default export name starts with an
   uppercase letter and matches the file name.
 - `component-require-default-export`: the file must have a default export.
@@ -279,7 +308,7 @@ export interface IUserSettings {
 
 Applies to `.ts` / `.tsx` files in `/types/`.
 
-`src/types/` is the exception, not a second interfaces folder. It holds
+`types/` is the exception, not a second interfaces folder. It holds
 `Options` interfaces shared by methods and hooks, and the few types an
 interface cannot express: unions, literal types, mapped and conditional
 types, generics over a type parameter (`T & { id: string }`).
@@ -331,7 +360,7 @@ Applies to `.ts` / `.tsx` files in `/constants/`.
 - `constant-no-mutable-state`: constants are static data. No top-level
   `let` or `var`, no `new Map()` / `new Set()`, no setters, and the file
   never mutates the constant. State that changes at runtime (a clock, a
-  cache, listeners) belongs in a class in `src/classes/` or in a hook.
+  cache, listeners) belongs in a class in `classes/` or in a hook.
 - Non-exported helper constants used to build the object are allowed. No
   named exports (`export const`) in constant files.
 - **Convention:** do not mutate a constant from other files either. Lint can
@@ -364,7 +393,7 @@ Applies to `.ts` / `.tsx` files in `/classes/`.
 
 Use a class when something holds state that changes over time and exposes
 methods to read or change it (a store, a client with a connection, a custom
-`Error`). Stateless logic stays in `src/methods/`.
+`Error`). Stateless logic stays in `methods/`.
 
 - `class-name-pascal-case`: class names are PascalCase.
 - `class-filename-matches-name`: the file name matches the class name.
@@ -400,7 +429,7 @@ Applies to projects using Tailwind CSS. **Convention**, enforced by
   (`bg-background`, `text-muted-foreground`), never raw palette colors
   (`bg-zinc-100`) or hex values.
 - Change the look of a design-system component through its variants and
-  sizes, not through `className`. Add a variant in `src/components/ui/` when
+  sizes, not through `className`. Add a variant in `components/ui/` when
   a treatment recurs. `className` on a component is for layout (margin,
   width, position).
 - Add recurring values as `@theme` tokens instead of arbitrary values like
@@ -488,7 +517,7 @@ createRoot(document.getElementById('root')!).render(
    instead.
 4. The only accepted exceptions are narrow `overrides` in
    `oxlint.config.ts` for code you do not own (generated, vendored or
-   CLI-managed files such as `src/components/ui/**`). Scope them to exact
+   CLI-managed files such as `client/components/ui/**`). Scope them to exact
    paths and rules, and add a comment with the reason.
 5. If a rule seems impossible to satisfy in your own code, stop and ask
    before adding any exception.
