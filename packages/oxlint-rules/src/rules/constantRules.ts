@@ -406,7 +406,7 @@ const constantNoMutableStateRule: RuleModule = {
     schema: [],
     messages: {
       [MESSAGE_IDS.CONSTANT_NO_MUTABLE_STATE]:
-        'Constants are static data. {{detail}} Keep state in a class (src/classes) or a hook (src/hooks).'
+        'Constants are static data. {{detail}} Keep state in a class (/classes/) or a hook (/hooks/).'
     }
   },
   create(context): RuleListener {
